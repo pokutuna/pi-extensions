@@ -34,13 +34,13 @@ export default function googleGenai(pi: ExtensionAPI) {
 
   pi.on("session_start", async (_event, ctx) => {
     const loaded = await loadConfig();
-    if (loaded.warnings.length > 0) {
+    if (ctx.hasUI && loaded.warnings.length > 0) {
       ctx.ui.notify(loaded.warnings.join("\n"), "warning");
     }
   });
 
   pi.on("session_shutdown", async (_event, ctx) => {
-    ctx.ui.setStatus(STATUS_KEY, undefined);
+    if (ctx.hasUI) ctx.ui.setStatus(STATUS_KEY, undefined);
     cancelBackgroundPolls();
     await cleanupRawResponseDirectory();
   });

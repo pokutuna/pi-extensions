@@ -37,6 +37,7 @@
     "@google/genai": "^2.11.0"
   },
   "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
     "typebox": "*"
   },
   "devDependencies": {
