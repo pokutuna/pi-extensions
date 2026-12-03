@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-export const DEFAULT_MODEL = "gemini-3.6-flash";
+export const DEFAULT_MODEL = "gemini-4-hydrogen";
 export const DEFAULT_LOCATION = "global";
 export const DEFAULT_TIMEOUT_MS = 60_000;
 export const DEFAULT_LOOKUP_PI_CONFIG = false;

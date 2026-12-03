@@ -26,7 +26,7 @@ answer keeps the agent's own `[cite: N]` markers and ends with a `Sources:`
 list of every page it cited, as `[N] title — url` under those same numbers — so
 `[cite: 6]` in the text points at `[6]` in the list.
 
-Default model: `gemini-3.6-flash`; Vertex AI location defaults to `global`.
+Default model: `gemini-4-hydrogen`; Vertex AI location defaults to `global`.
 
 ## Authentication
 
@@ -69,7 +69,7 @@ Optional JSON file: `~/.pi/agent/google-genai.json` (or
 {
   "auth": "vertex-ai",
   "project": "my-gcp-project",
-  "model": "gemini-3.6-flash",
+  "model": "gemini-4-hydrogen",
   "lookupPiConfig": false
 }
 ```

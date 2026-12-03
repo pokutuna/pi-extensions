@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Default model is now `gemini-4-hydrogen` (was `gemini-3.6-flash`). Vertex AI
+  blocks Gemini 3.6 Flash for new and inactive projects and shuts it down on
+  2027-01-28. To keep the old model until then, set `"model": "gemini-3.6-flash"`
+  in `google-genai.json`.
+
 ## [0.2.0] - 2026-07-28
 
 ### Added

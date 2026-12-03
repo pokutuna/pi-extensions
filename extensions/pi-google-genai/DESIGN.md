@@ -11,7 +11,7 @@ A [pi](https://pi.dev) extension that exposes Google GenAI grounding capabilitie
 - Support **both** authentication backends of Google GenAI:
   - **Gemini Developer API** with an API key.
   - **Vertex AI** with an API key or Application Default Credentials (ADC).
-- Default model: `gemini-3.6-flash`, overridable via config.
+- Default model: `gemini-4-hydrogen`, overridable via config.
 - Format responses with structured source citations extracted from grounding
   metadata, truncated safely for the agent context.
 
@@ -182,7 +182,7 @@ $PI_CODING_AGENT_DIR/google-genai.json   (default: ~/.pi/agent/google-genai.json
   "project": "my-gcp-project",
   "location": "global",
 
-  "model": "gemini-3.6-flash",
+  "model": "gemini-4-hydrogen",
   "timeoutMs": 60000,
 
   // Opt in to pi's current provider and auth registry.
@@ -196,11 +196,11 @@ never hard failures at load time.
 
 ### Defaults
 
-| Setting     | Default            |
-| ----------- | ------------------ |
-| `model`     | `gemini-3.6-flash` |
-| `location`  | `global`           |
-| `timeoutMs` | `60000`            |
+| Setting     | Default             |
+| ----------- | ------------------- |
+| `model`     | `gemini-4-hydrogen` |
+| `location`  | `global`            |
+| `timeoutMs` | `60000`             |
 
 `timeoutMs` accepts an integer from 1 to `MAX_TIMEOUT_MS` (600000, i.e. 10
 minutes) — a bound on what a single grounded call can plausibly need, not on
