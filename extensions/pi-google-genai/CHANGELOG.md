@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Tool guidelines in the system prompt now name the tool they apply to. pi lists
+  them without a tool prefix, so the model could not tell which tool a bullet
+  such as "Use for places, nearby search..." referred to.
+- The `searchTypes` parameter of `google_search` is now a plain string enum.
+  The previous `anyOf` schema is rejected by Google and some other providers
+  when they serve as pi's model.
+- `@earendil-works/pi-coding-agent` is declared as a peer dependency, as pi's
+  package guide requires for host-provided packages.
+
 ## [0.2.0] - 2026-07-28
 
 ### Added

@@ -18,14 +18,18 @@ import {
 const STATUS_KEY = "google-genai";
 const MAX_URLS = 20;
 const TRUNCATION_NOTE = `Output is truncated to ${DEFAULT_MAX_LINES} lines or ${formatSize(DEFAULT_MAX_BYTES)}.`;
+// pi appends guidelines without a tool prefix, so each must name its tool.
+// This one is shared verbatim by every tool; pi drops duplicate bullets.
 const AUTH_GUIDELINE =
-  "If Google GenAI auth is missing or invalid, report the configuration error instead of retrying.";
+  "If google_search, google_maps, url_context, or deep_research reports missing or invalid Google GenAI auth, report the configuration error instead of retrying.";
 const SEARCH_TYPES = ["web_search", "image_search"] as const;
 type SearchType = (typeof SEARCH_TYPES)[number];
 
 const SearchTypesParameter = Type.Optional(
   Type.Array(
-    Type.Union([Type.Literal("web_search"), Type.Literal("image_search")]),
+    // A flat string enum (like pi-ai's StringEnum): Google and some other
+    // providers reject the anyOf/const schema that Type.Union produces.
+    Type.Unsafe<SearchType>({ type: "string", enum: [...SEARCH_TYPES] }),
     {
       description:
         "Optional Google Search grounding types to enable. Defaults to web search only. " +
@@ -147,8 +151,8 @@ export const googleSearchTool = defineTool({
   description: `Answer a question using Google Search grounding, via Gemini. ${TRUNCATION_NOTE}`,
   promptSnippet: "Search the web through Gemini's Google Search grounding",
   promptGuidelines: [
-    "Use for current public web info a search engine would answer; not for content behind a specific URL (use url_context) or place/map questions (use google_maps).",
-    "For broad or multi-part questions, ask narrow, single-topic queries and combine results yourself rather than one broad call.",
+    "Use google_search for current public web info a search engine would answer; not for content behind a specific URL (use url_context) or place/map questions (use google_maps).",
+    "For broad or multi-part questions, call google_search with narrow, single-topic queries and combine the results yourself rather than making one broad call.",
     AUTH_GUIDELINE,
   ],
   parameters: Type.Object({
@@ -182,8 +186,8 @@ export const googleMapsTool = defineTool({
   description: `Answer a place, nearby, route, or local-business question using Google Maps grounding, via Gemini. ${TRUNCATION_NOTE}`,
   promptSnippet: "Ask Google Maps-grounded questions through Gemini",
   promptGuidelines: [
-    "Use for places, nearby search, routes, and local businesses.",
-    'Pass latitude and longitude together when the user\'s own location matters (e.g. "near me"); omit both for a named place or area.',
+    "Use google_maps for places, nearby search, routes, and local businesses.",
+    'Pass latitude and longitude to google_maps together when the user\'s own location matters (e.g. "near me"); omit both for a named place or area.',
     AUTH_GUIDELINE,
   ],
   parameters: Type.Object({
@@ -230,7 +234,7 @@ export const urlContextTool = defineTool({
   description: `Answer a question using specific http/https URLs as context, via Gemini. ${TRUNCATION_NOTE}`,
   promptSnippet: "Ask Gemini questions grounded in specific URLs",
   promptGuidelines: [
-    "Use when the user gives specific URLs and asks about their contents; for open-ended web questions use google_search instead.",
+    "Use url_context when the user gives specific URLs and asks about their contents; for open-ended web questions use google_search instead.",
     AUTH_GUIDELINE,
   ],
   parameters: Type.Object({
@@ -280,9 +284,9 @@ export function createDeepResearchTool(pi: ExtensionAPI) {
     promptSnippet:
       "Run deep, multi-step web research through Gemini's Deep Research agent",
     promptGuidelines: [
-      "Use for open-ended research that needs multi-step investigation and synthesis, not a quick fact lookup (use google_search instead).",
-      'Start a new run with "query"; it returns immediately, and a message will announce the result once it finishes — do not poll by calling this again.',
-      "Use interactionId only to check the current status of a run on demand; do not start a new run for a topic you are already waiting on.",
+      "Use deep_research for open-ended research that needs multi-step investigation and synthesis, not a quick fact lookup (use google_search instead).",
+      'Start a new deep_research run with "query"; it returns immediately, and a message will announce the result once it finishes — do not poll by calling deep_research again.',
+      "Pass interactionId to deep_research only to check the current status of a run on demand; do not start a new run for a topic you are already waiting on.",
       AUTH_GUIDELINE,
     ],
     parameters: Type.Object({
@@ -369,6 +373,7 @@ async function withStatus<T>(
   status: string,
   fn: () => Promise<T>,
 ): Promise<T> {
+  if (!ctx.hasUI) return fn();
   ctx.ui.setStatus(STATUS_KEY, status);
   try {
     return await fn();
