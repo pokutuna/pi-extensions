@@ -114,7 +114,7 @@ function helpText(): string {
     "",
     "Configuration (all optional): ~/.pi/agent/google-genai.json",
     '{ "auth": "api-key" | "vertex-ai", "apiKey": "...", "project": "...",',
-    '  "location": "global", "model": "gemini-3.6-flash", "timeoutMs": 60000,',
+    '  "location": "global", "model": "gemini-4-hydrogen", "timeoutMs": 60000,',
     '  "lookupPiConfig": false }',
     "",
     "Auth: GEMINI_API_KEY / GOOGLE_API_KEY / /login google, or Vertex AI via",
