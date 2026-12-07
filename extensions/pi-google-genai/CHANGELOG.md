@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated `@google/genai` to v3. With a Gemini API key, the SDK now calls the
+  Gemini API `v1` endpoint instead of `v1beta`; Vertex AI is unchanged. The SDK
+  now requires Node.js 22, which pi already requires.
+
 ## [0.2.0] - 2026-07-28
 
 ### Added

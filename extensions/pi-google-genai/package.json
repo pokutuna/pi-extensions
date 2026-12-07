@@ -34,17 +34,17 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@google/genai": "^2.11.0"
+    "@google/genai": "^3.6.1"
   },
   "peerDependencies": {
     "typebox": "*"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "^0.84.3",
-    "@types/node": "^24.0.0",
+    "@earendil-works/pi-coding-agent": "^1.7.0",
+    "@types/node": "^26.6.11",
     "tsdown": "^0.23.7",
     "typebox": "^1.4.7",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   },
   "pi": {
     "extensions": [
