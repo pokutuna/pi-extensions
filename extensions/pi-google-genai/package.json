@@ -34,7 +34,7 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@google/genai": "^3.6.1"
+    "@google/genai": "^3.7.0"
   },
   "peerDependencies": {
     "typebox": "*"
