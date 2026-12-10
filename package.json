@@ -16,10 +16,10 @@
     "check": "npm run lint && npm run build && npm run typecheck && npm test"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "^1.7.0",
+    "@earendil-works/pi-coding-agent": "^1.8.0",
     "@types/node": "^26.6.11",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "typescript": "^7.0.2"
   }
 }
